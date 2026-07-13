@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>마음, 부, 지혜를 채울 세 이정표 | 디지털 서재</title>
+    <title data-ko="마음, 부, 지혜를 채울 세 이정표 | 디지털 서재" data-en="Three Milestones for Mind, Wealth, and Wisdom | Digital Library">마음, 부, 지혜를 채울 세 이정표 | 디지털 서재</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Noto Serif KR for classic feel & Inter for modern UI -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     
     <!-- Tailwind Custom Configuration -->
     <script>
@@ -77,32 +77,42 @@
 <body class="bg-navy-950 text-beige-100 font-sans antialiased theme-transition overflow-x-hidden selection:bg-gold-500 selection:text-navy-950">
 
 <!-- GNB (Global Navigation Bar) -->
-<nav class="fixed top-0 left-0 right-0 z-50 bg-navy-950/85 backdrop-blur-md border-b border-gold-600/10 dark:border-gold-600/10 light:bg-beige-50/90 light:border-beige-200/50 theme-transition py-4 px-6 md:px-12 flex justify-between items-center">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-navy-950/85 backdrop-blur-md border-b border-gold-600/10 dark:border-gold-600/10 light:bg-beige-50/90 light:border-beige-200/50 theme-transition py-4 px-4 md:px-12 flex justify-between items-center">
     <div class="flex items-center space-x-3">
         <!-- Elegant Compass Icon -->
         <svg class="w-6 h-6 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-11.314l.707.707m11.314 11.314l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
         </svg>
-        <span class="serif-title font-bold text-lg md:text-xl tracking-wider text-gold-500">세 이정표 <span class="text-xs font-light text-beige-300 ml-1">TRILOGY</span></span>
+        <span class="serif-title font-bold text-lg md:text-xl tracking-wider text-gold-500 flex items-center">
+            <span data-ko="세 이정표" data-en="Three Milestones">세 이정표</span>
+            <span class="text-xs font-light text-beige-300 ml-1.5 tracking-[0.15em] opacity-80">TRILOGY</span>
+        </span>
     </div>
     
     <!-- Desktop Menu Links -->
-    <div class="hidden md:flex items-center space-x-8 font-serif text-sm">
-        <a href="#intro" class="hover:text-gold-500 transition-colors">여정의 시작</a>
-        <a href="#book1" class="hover:text-gold-500 transition-colors">1단계: 마음</a>
-        <a href="#book2" class="hover:text-gold-500 transition-colors">2단계: 부(富)</a>
-        <a href="#book3" class="hover:text-gold-500 transition-colors">3단계: 지혜</a>
-        <a href="#journal" class="hover:text-gold-500 transition-colors">성장 일지</a>
+    <div class="hidden lg:flex items-center space-x-8 font-serif text-sm">
+        <a href="#intro" class="hover:text-gold-500 transition-colors" data-ko="여정의 시작" data-en="Journey Start">여정의 시작</a>
+        <a href="#book1" class="hover:text-gold-500 transition-colors" data-ko="1단계: 마음" data-en="Step 1: Mind">1단계: 마음</a>
+        <a href="#book2" class="hover:text-gold-500 transition-colors" data-ko="2단계: 부(富)" data-en="Step 2: Wealth">2단계: 부(富)</a>
+        <a href="#book3" class="hover:text-gold-500 transition-colors" data-ko="3단계: 지혜" data-en="Step 3: Wisdom">3단계: 지혜</a>
+        <a href="#journal" class="hover:text-gold-500 transition-colors" data-ko="성장 일지" data-en="Milestone Journal">성장 일지</a>
     </div>
 
-    <!-- Theme Toggler (Study Mode) & CTA Button -->
-    <div class="flex items-center space-x-4">
+    <!-- Theme & Language Toggler & CTA Button -->
+    <div class="flex items-center space-x-3">
+        <!-- Language Switcher Button -->
+        <button id="langToggleBtn" class="flex items-center space-x-1 px-2.5 py-1.5 rounded-full border border-gold-600/30 text-[11px] hover:border-gold-500 transition-all bg-navy-900 text-gold-200 light:bg-beige-100 light:text-beige-800" title="Change Language / 언어 변경">
+            <span class="mr-1">🌐</span>
+            <span id="langText" class="font-bold">KO | EN</span>
+        </button>
+
         <!-- Study Mode Button -->
         <button id="themeToggleBtn" class="flex items-center space-x-1 px-3 py-1.5 rounded-full border border-gold-600/30 text-xs hover:border-gold-500 transition-all bg-navy-900 text-beige-200 light:bg-beige-100 light:text-beige-800" title="서재 분위기 전환 (낮/밤)">
-            <span id="themeText">밤의 서재</span>
+            <span id="themeText" data-ko="밤의 서재" data-en="Night Mood">밤의 서재</span>
             <span id="themeIcon" class="text-gold-500">🌙</span>
         </button>
-        <a href="#journal" class="hidden sm:inline-block px-4 py-1.5 rounded-md bg-gold-500 hover:bg-gold-600 text-navy-950 font-serif font-semibold text-xs tracking-wide transition-all shadow-lg hover:shadow-gold-500/20">
+        
+        <a href="#journal" class="hidden sm:inline-block px-4 py-1.5 rounded-md bg-gold-500 hover:bg-gold-600 text-navy-950 font-serif font-semibold text-xs tracking-wide transition-all shadow-lg hover:shadow-gold-500/20" data-ko="성장 시작하기" data-en="Start Journey">
             성장 시작하기
         </a>
     </div>
@@ -113,20 +123,20 @@
     <!-- Ambient gold glow in background -->
     <div class="absolute w-[300px] h-[300px] md:w-[600px] md:h-[600px] rounded-full bg-gold-600/5 blur-[120px] pointer-events-none top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
     
-    <div class="z-10 max-w-4xl mx-auto space-y-6 md:space-y-8 animate-fade-in px-4">
+    <div class="z-10 max-w-4xl mx-auto space-y-6 md:space-y-8 px-4">
         <!-- Subtle Tagline -->
-        <span class="inline-block px-3 py-1 border border-gold-500/30 text-gold-500 text-xs uppercase tracking-[0.25em] font-serif rounded-full bg-gold-500/5">
-            Branding Exhibition
+        <span class="inline-block px-3 py-1 border border-gold-500/30 text-gold-500 text-xs uppercase tracking-[0.25em] font-serif rounded-full bg-gold-500/5" data-ko="브랜딩 전시관" data-en="Branding Exhibition">
+            브랜딩 전시관
         </span>
         
         <!-- Catchphrase -->
         <h1 class="serif-title font-black text-3xl sm:text-5xl md:text-7xl leading-tight text-beige-100 light:text-beige-900 transition-colors">
-            마음, 부, 지혜를 채울<br>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-500 to-gold-200">세 가지 이정표</span>
+            <span data-ko="마음, 부, 지혜를 채울" data-en="Three Milestones for Your">마음, 부, 지혜를 채울</span><br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-500 to-gold-200" data-ko="세 가지 이정표" data-en="Mind, Wealth, and Wisdom">세 가지 이정표</span>
         </h1>
         
         <!-- Core Message -->
-        <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-beige-300 light:text-beige-800 leading-relaxed font-light font-serif">
+        <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-beige-300 light:text-beige-800 leading-relaxed font-light font-serif" data-ko="삶은 흔들리는 밤바다와 같습니다. 내면의 평화를 다지고, 현실의 굳건한 토대를 세우고, 고전의 가치로 삶을 완성해 보세요. 독서의 격을 높이는 유기적 성장 로드맵을 선사합니다." data-en="Life is like a turbulent sea at night. Cultivate inner peace, build a solid foundation of reality, and complete your life with classic wisdom. We offer an organic growth roadmap that elevates your reading.">
             삶은 흔들리는 밤바다와 같습니다.<br>
             내면의 평화를 다지고, 현실의 굳건한 토대를 세우고, 고전의 가치로 삶을 완성해 보세요.<br>
             독서의 격을 높이는 유기적 성장 로드맵을 선사합니다.
@@ -134,10 +144,10 @@
 
         <!-- Dynamic Action Buttons -->
         <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-6">
-            <a href="#intro" class="w-full sm:w-auto px-8 py-3.5 bg-gold-500 hover:bg-gold-600 text-navy-950 font-serif font-bold rounded-lg shadow-lg hover:shadow-gold-500/20 transition-all duration-300 tracking-wide text-sm">
-                여정 시작하기 (Scroll Down)
+            <a href="#intro" class="w-full sm:w-auto px-8 py-3.5 bg-gold-500 hover:bg-gold-600 text-navy-950 font-serif font-bold rounded-lg shadow-lg hover:shadow-gold-500/20 transition-all duration-300 tracking-wide text-sm" data-ko="여정 시작하기" data-en="Begin Journey">
+                여정 시작하기
             </a>
-            <a href="#journal" class="w-full sm:w-auto px-8 py-3.5 border border-gold-600/30 hover:border-gold-500 bg-navy-900/40 hover:bg-navy-900 text-gold-500 font-serif rounded-lg transition-all duration-300 text-sm light:bg-white light:hover:bg-beige-100">
+            <a href="#journal" class="w-full sm:w-auto px-8 py-3.5 border border-gold-600/30 hover:border-gold-500 bg-navy-900/40 hover:bg-navy-900 text-gold-500 font-serif rounded-lg transition-all duration-300 text-sm light:bg-white light:hover:bg-beige-100" data-ko="나만의 이정표 세우기" data-en="Set My Milestone">
                 나만의 이정표 세우기
             </a>
         </div>
@@ -158,22 +168,22 @@
         <div class="flex space-x-4 md:space-x-12 mx-auto">
             <a href="#intro" class="flex items-center space-x-2 text-gold-500 transition-all font-serif hover:scale-105">
                 <span class="w-5 h-5 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center font-bold text-[10px]">0</span>
-                <span>여정의 출발</span>
+                <span data-ko="여정의 출발" data-en="Departure">여정의 출발</span>
             </a>
             <span class="text-gold-600/30">➔</span>
             <a href="#book1" class="flex items-center space-x-2 text-beige-300 light:text-beige-800 transition-all font-serif hover:text-gold-500">
                 <span class="w-5 h-5 rounded-full bg-navy-800 light:bg-beige-200 text-beige-300 flex items-center justify-center text-[10px] border border-gold-600/20" id="step1-badge">1</span>
-                <span>영혼의 왈츠 (내면 성찰)</span>
+                <span data-ko="영혼의 왈츠 (내면 성찰)" data-en="Soul's Waltz (Reflection)">영혼의 왈츠 (내면 성찰)</span>
             </a>
             <span class="text-gold-600/30">➔</span>
             <a href="#book2" class="flex items-center space-x-2 text-beige-300 light:text-beige-800 transition-all font-serif hover:text-gold-500">
                 <span class="w-5 h-5 rounded-full bg-navy-800 light:bg-beige-200 text-beige-300 flex items-center justify-center text-[10px] border border-gold-600/20" id="step2-badge">2</span>
-                <span>돈의 심리학 (자산 기초)</span>
+                <span data-ko="돈의 심리학 (자산 기초)" data-en="Psychology of Money (Wealth)">돈의 심리학 (자산 기초)</span>
             </a>
             <span class="text-gold-600/30">➔</span>
             <a href="#book3" class="flex items-center space-x-2 text-beige-300 light:text-beige-800 transition-all font-serif hover:text-gold-500">
                 <span class="w-5 h-5 rounded-full bg-navy-800 light:bg-beige-200 text-beige-300 flex items-center justify-center text-[10px] border border-gold-600/20" id="step3-badge">3</span>
-                <span>괴테는 말했다 (인생 철학)</span>
+                <span data-ko="괴테는 말했다 (인생 철학)" data-en="Goethe Said (Philosophy)">괴테는 말했다 (인생 철학)</span>
             </a>
         </div>
     </div>
@@ -186,8 +196,8 @@
         <div class="lg:col-span-5 relative group">
             <div class="absolute inset-0 bg-gradient-to-r from-gold-500/10 to-transparent blur-2xl rounded-2xl"></div>
             <div class="relative bg-navy-900 border border-gold-500/20 light:bg-white light:border-beige-200 rounded-2xl p-8 space-y-6 shadow-xl transition-all duration-500 group-hover:border-gold-500/40">
-                <h3 class="serif-title text-xl font-bold text-gold-500">성장 여정 로드맵</h3>
-                <p class="text-xs text-beige-400 light:text-beige-700 leading-relaxed font-sans">
+                <h3 class="serif-title text-xl font-bold text-gold-500" data-ko="성장 여정 로드맵" data-en="Growth Roadmap">성장 여정 로드맵</h3>
+                <p class="text-xs text-beige-400 light:text-beige-700 leading-relaxed font-sans" data-ko="단편적인 독서로는 지식의 파편만 남습니다. 내면의 정서, 현실적 기반인 자본, 그리고 이를 통합할 삶의 이정표에 이르기까지, 단계별로 축적되는 지적 희열을 느껴보세요." data-en="Fragments of knowledge lead to scattered thoughts. Experience the intellectual delight accumulated step-by-step, from emotional calibration to financial foundations and classical integration.">
                     단편적인 독서로는 지식의 파편만 남습니다. 내면의 정서, 현실적 기반인 자본, 그리고 이를 통합할 삶의 이정표에 이르기까지, 단계별로 축적되는 지적 희열을 느껴보세요.
                 </p>
                 
@@ -196,22 +206,22 @@
                     <div class="flex items-start space-x-4">
                         <span class="z-10 w-7 h-7 rounded-full bg-navy-950 light:bg-beige-50 border border-gold-500 text-[10px] font-bold text-gold-500 flex items-center justify-center">1</span>
                         <div>
-                            <h4 class="serif-title text-sm font-semibold text-beige-200 light:text-beige-900">내면 성찰 ➔ <span class="italic text-xs text-gold-600">영혼의 왈츠</span></h4>
-                            <p class="text-xs text-beige-400 light:text-beige-700 mt-1">지친 영혼의 무게를 비워내고 나 자신을 마주하는 고요한 단계</p>
+                            <h4 class="serif-title text-sm font-semibold text-beige-200 light:text-beige-900" data-ko="내면 성찰 ➔ 영혼의 왈츠" data-en="Inner Tuning ➔ Waltz of the Soul">내면 성찰 ➔ <span class="italic text-xs text-gold-600" data-ko="영혼의 왈츠" data-en="Waltz of the Soul">영혼의 왈츠</span></h4>
+                            <p class="text-xs text-beige-400 light:text-beige-700 mt-1" data-ko="지친 영혼의 무게를 비워내고 나 자신을 마주하는 고요한 단계" data-en="A serene step to empty out exhaustion and face your true self.">지친 영혼의 무게를 비워내고 나 자신을 마주하는 고요한 단계</p>
                         </div>
                     </div>
                     <div class="flex items-start space-x-4">
                         <span class="z-10 w-7 h-7 rounded-full bg-navy-950 light:bg-beige-50 border border-gold-500 text-[10px] font-bold text-gold-500 flex items-center justify-center">2</span>
                         <div>
-                            <h4 class="serif-title text-sm font-semibold text-beige-200 light:text-beige-900">현실 자산 ➔ <span class="italic text-xs text-gold-600">돈의 심리학</span></h4>
-                            <p class="text-xs text-beige-400 light:text-beige-700 mt-1">자산과 인간 심리의 흐름을 파악하여 세상에 굳건히 발 딛기</p>
+                            <h4 class="serif-title text-sm font-semibold text-beige-200 light:text-beige-900" data-ko="현실 자산 ➔ 돈의 심리학" data-en="Reality Foundation ➔ Psychology of Money">현실 자산 ➔ <span class="italic text-xs text-gold-600" data-ko="돈의 심리학" data-en="Psychology of Money">돈의 심리학</span></h4>
+                            <p class="text-xs text-beige-400 light:text-beige-700 mt-1" data-ko="자산과 인간 심리의 흐름을 파악하여 세상에 굳건히 발 딛기" data-en="Understand the flow of wealth and human psychology to stand firmly.">자산과 인간 심리의 흐름을 파악하여 세상에 굳건히 발 딛기</p>
                         </div>
                     </div>
                     <div class="flex items-start space-x-4">
                         <span class="z-10 w-7 h-7 rounded-full bg-navy-950 light:bg-beige-50 border border-gold-500 text-[10px] font-bold text-gold-500 flex items-center justify-center">3</span>
                         <div>
-                            <h4 class="serif-title text-sm font-semibold text-beige-200 light:text-beige-900">인생 완성 ➔ <span class="italic text-xs text-gold-600">괴테는 모든 것을 말했다</span></h4>
-                            <p class="text-xs text-beige-400 light:text-beige-700 mt-1">지혜의 정수를 통해 온전한 통찰과 평화를 영위하는 최종 단계</p>
+                            <h4 class="serif-title text-sm font-semibold text-beige-200 light:text-beige-900" data-ko="인생 완성 ➔ 괴테는 말했다" data-en="Life Wisdom ➔ Goethe Said Everything">인생 완성 ➔ <span class="italic text-xs text-gold-600" data-ko="괴테는 모든 것을 말했다" data-en="Goethe Said Everything">괴테는 모든 것을 말했다</span></h4>
+                            <p class="text-xs text-beige-400 light:text-beige-700 mt-1" data-ko="지혜의 정수를 통해 온전한 통찰과 평화를 영위하는 최종 단계" data-en="The ultimate stage of experiencing wholeness and profound insight.">지혜의 정수를 통해 온전한 통찰과 평화를 영위하는 최종 단계</p>
                         </div>
                     </div>
                 </div>
@@ -220,20 +230,20 @@
 
         <!-- Description/Philosophy -->
         <div class="lg:col-span-7 space-y-6">
-            <span class="text-xs font-semibold text-gold-500 tracking-widest uppercase">THE VALUE OF READING</span>
-            <h2 class="serif-title text-3xl md:text-5xl font-black text-beige-100 light:text-beige-900 leading-tight">
+            <span class="text-xs font-semibold text-gold-500 tracking-widest uppercase" data-ko="독서의 격조 높은 가치" data-en="THE VALUE OF READING">독서의 격조 높은 가치</span>
+            <h2 class="serif-title text-3xl md:text-5xl font-black text-beige-100 light:text-beige-900 leading-tight" data-ko="단순한 정보 수집이 아닌, 인생의 균형을 이끄는 흐름" data-en="An Organic Wave That Balances Your Life, Beyond Simple Information">
                 단순한 정보 수집이 아닌,<br>인생의 균형을 이끄는 흐름
             </h2>
             <div class="h-1 w-20 bg-gold-500"></div>
-            <p class="text-beige-300 light:text-beige-800 leading-relaxed font-light font-serif">
+            <p class="text-beige-300 light:text-beige-800 leading-relaxed font-light font-serif" data-ko="우리는 일상에서 끊임없이 흔들립니다. 영혼을 어루만질 쉼표가 없거나, 당장의 물질적 생존에 쫓기거나, 혹은 삶의 본질적 가치관이 흐릿하기 때문입니다." data-en="We constantly waver in everyday life. It is because we lack deep emotional pauses, get caught up in financial survival, or find our core philosophical perspective clouded.">
                 우리는 일상에서 끊임없이 흔들립니다. 영혼을 어루만질 쉼표가 없거나, 당장의 물질적 생존에 쫓기거나, 혹은 삶의 본질적 가치관이 흐릿하기 때문입니다. 
             </p>
-            <p class="text-beige-400 light:text-beige-700 leading-relaxed text-sm">
+            <p class="text-beige-400 light:text-beige-700 leading-relaxed text-sm" data-ko="대중적인 인기를 끌며 수많은 이들의 삶을 바꾼 이 시대 최고의 베스트셀러 3종을 선정하여, 체계적이고 유기적인 연계 성장을 제시합니다. 스크롤을 내릴 때마다 생각의 그릇이 깊어지고 넓어지는 고유한 시각적 경험을 즐겨보세요." data-en="We have curated three generation-defining bestsellers to propose an organic, structural blueprint for personal evolution. Experience the widening horizon of your thoughts with every single scroll.">
                 대중적인 인기를 끌며 수많은 이들의 삶을 바꾼 이 시대 최고의 베스트셀러 3종을 선정하여, 체계적이고 유기적인 연계 성장을 제시합니다. 스크롤을 내릴 때마다 생각의 그릇이 깊어지고 넓어지는 고유한 시각적 경험을 즐겨보세요.
             </p>
             <div class="pt-4">
                 <a href="#book1" class="inline-flex items-center space-x-2 text-gold-500 font-serif text-sm font-semibold group">
-                    <span>첫 번째 이정표 보기</span>
+                    <span data-ko="첫 번째 이정표 보기" data-en="Examine the First Milestone">첫 번째 이정표 보기</span>
                     <span class="transform transition-transform group-hover:translate-x-1">→</span>
                 </a>
             </div>
@@ -248,19 +258,19 @@
             <!-- Left Side: Book Concept & Details -->
             <div class="lg:col-span-7 space-y-6 order-2 lg:order-1">
                 <div class="flex items-center space-x-2">
-                    <span class="px-3 py-1 bg-gold-500/10 text-gold-500 font-serif text-xs rounded-full">여정 1단계: 내면의 조율</span>
-                    <span class="text-xs text-beige-400 light:text-beige-700">| 감성 성찰</span>
+                    <span class="px-3 py-1 bg-gold-500/10 text-gold-500 font-serif text-xs rounded-full" data-ko="여정 1단계: 내면의 조율" data-en="Stage 1: Inner Calibrations">여정 1단계: 내면의 조율</span>
+                    <span class="text-xs text-beige-400 light:text-beige-700" data-ko="| 감성 성찰" data-en="| Self-Reflection">| 감성 성찰</span>
                 </div>
                 
-                <h2 class="serif-title text-3xl md:text-5xl font-black text-beige-100 light:text-beige-900">
+                <h2 class="serif-title text-3xl md:text-5xl font-black text-beige-100 light:text-beige-900" data-ko="영혼의 왈츠" data-en="Waltz of the Soul">
                     영혼의 왈츠
                 </h2>
                 
-                <blockquote class="border-l-4 border-gold-500 pl-4 py-1 italic font-serif text-beige-300 light:text-beige-800 text-base md:text-lg">
+                <blockquote class="border-l-4 border-gold-500 pl-4 py-1 italic font-serif text-beige-300 light:text-beige-800 text-base md:text-lg" id="quote-block-1" data-ko='"가장 고요한 춤은, 마침내 내 마음속 왈츠를 온전히 들을 때 시작됩니다."' data-en='"The quietest dance begins when you finally hear the waltz echoing inside your soul."'>
                     "가장 고요한 춤은, 마침내 내 마음속 왈츠를 온전히 들을 때 시작됩니다."
                 </blockquote>
 
-                <p class="text-beige-400 light:text-beige-700 text-sm leading-relaxed">
+                <p class="text-beige-400 light:text-beige-700 text-sm leading-relaxed" data-ko="숨 가쁘게 돌아가는 현대 사회 속에서 진정으로 자아의 목소리를 듣는 시간은 얼마나 될까요? 이 책은 바쁜 일상 속 지친 영혼에 선사하는 은은한 춤과 같습니다. 마음 깊은 곳의 상처를 어루만지고, 소란스러운 소음을 차단하며, 잔잔하고 평화롭게 자신의 감정과 대화하도록 이끕니다." data-en="How often do we truly hear our inner voice in this hyper-speed modern society? This masterpiece is like a gentle dance offered to exhausted spirits. It heals hidden wounds, filters out noisy distractions, and invites you to a peaceful, restorative dialogue with your raw emotions.">
                     숨 가쁘게 돌아가는 현대 사회 속에서 진정으로 자아의 목소리를 듣는 시간은 얼마나 될까요? 이 책은 바쁜 일상 속 지친 영혼에 선사하는 은은한 춤과 같습니다. 마음 깊은 곳의 상처를 어루만지고, 소란스러운 소음을 차단하며, 잔잔하고 평화롭게 자신의 감정과 대화하도록 이끕니다.
                 </p>
 
@@ -268,25 +278,25 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
                     <div class="p-4 rounded-lg bg-navy-950/50 light:bg-white border border-gold-600/10">
                         <span class="font-bold text-gold-500 text-xs block mb-1">KEY CONCEPTS</span>
-                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1">감정의 무용(Dancing Emotions)</h4>
-                        <p class="text-xs text-beige-400 light:text-beige-700">감정을 억누르지 않고 춤추듯 자연스럽게 흘려보내는 법.</p>
+                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1" data-ko="감정의 무용(Dancing Emotions)" data-en="Emotional Dance">감정의 무용(Dancing Emotions)</h4>
+                        <p class="text-xs text-beige-400 light:text-beige-700" data-ko="감정을 억누르지 않고 춤추듯 자연스럽게 흘려보내는 법." data-en="A process of letting emotions flow naturally rather than suppressing them.">감정을 억누르지 않고 춤추듯 자연스럽게 흘려보내는 법.</p>
                     </div>
                     <div class="p-4 rounded-lg bg-navy-950/50 light:bg-white border border-gold-600/10">
                         <span class="font-bold text-gold-500 text-xs block mb-1">ACTION PLAN</span>
-                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1">하루 15분 완전한 적막</h4>
-                        <p class="text-xs text-beige-400 light:text-beige-700">소음에서 분리되어 영혼을 가만히 내려놓는 명상 시간.</p>
+                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1" data-ko="하루 15분 완전한 적막" data-en="15-Minute Complete Silence">하루 15분 완전한 적막</h4>
+                        <p class="text-xs text-beige-400 light:text-beige-700" data-ko="소음에서 분리되어 영혼을 가만히 내려놓는 명상 시간." data-en="Disconnect from external stimuli and focus entirely on emotional resting.">소음에서 분리되어 영혼을 가만히 내려놓는 명상 시간.</p>
                     </div>
                 </div>
 
                 <!-- Custom Quote Interactive Slideshow -->
                 <div class="pt-6">
                     <div class="p-4 rounded-lg border border-dashed border-gold-500/30 bg-navy-950/20">
-                        <span class="text-[10px] text-gold-500 uppercase tracking-widest font-bold">인생 구절 깊이 읽기</span>
+                        <span class="text-[10px] text-gold-500 uppercase tracking-widest font-bold" data-ko="인생 구절 깊이 읽기" data-en="Ponder Classic Verses">인생 구절 깊이 읽기</span>
                         <p id="quote1-text" class="font-serif text-sm text-beige-200 light:text-beige-800 mt-2 transition-all duration-300">
                             "행복은 손에 쥐고 있는 것보다, 소리 없이 흘러가는 영혼의 리듬을 알아채는 순간에 깃든다."
                         </p>
                         <button onclick="nextQuote(1)" class="mt-3 text-xs text-gold-500 flex items-center space-x-1 hover:text-gold-600 transition-colors">
-                            <span>다른 인사이트 구절</span>
+                            <span data-ko="다른 인사이트 구절" data-en="Another Insight Verse">다른 인사이트 구절</span>
                             <span>➔</span>
                         </button>
                     </div>
@@ -304,13 +314,13 @@
                         <span>SOUL</span>
                     </div>
                     <div class="my-auto text-center space-y-4">
-                        <span class="block text-3xl font-black serif-title text-beige-50">영혼의 왈츠</span>
-                        <span class="block text-xs font-serif text-gold-500 tracking-widest mt-2">- 마음을 치유하는 리듬 -</span>
+                        <span class="block text-3xl font-black serif-title text-beige-50" data-ko="영혼의 왈츠" data-en="Waltz of<br>the Soul">영혼의 왈츠</span>
+                        <span class="block text-xs font-serif text-gold-500 tracking-widest mt-2" data-ko="- 마음을 치유하는 리듬 -" data-en="- Rhythm of Healing -">- 마음을 치유하는 리듬 -</span>
                         <div class="w-12 h-[1px] bg-gold-500/50 mx-auto"></div>
                     </div>
                     <div class="flex justify-between items-end">
                         <span class="text-[10px] font-serif text-beige-300/80">INNER TUNING</span>
-                        <span class="text-xs text-gold-500 font-serif">베스트셀러</span>
+                        <span class="text-xs text-gold-500 font-serif" data-ko="베스트셀러" data-en="Bestseller">베스트셀러</span>
                     </div>
                 </div>
             </div>
@@ -331,13 +341,13 @@
                         <span>WEALTH</span>
                     </div>
                     <div class="my-auto text-center space-y-4">
-                        <span class="block text-3xl font-black serif-title text-beige-50">돈의<br>심리학</span>
-                        <span class="block text-xs font-serif text-gold-500 tracking-widest mt-2">- 인간 심리와 자산 -</span>
+                        <span class="block text-3xl font-black serif-title text-beige-50" data-ko="돈의<br>심리학" data-en="Psychology<br>of Money">돈의<br>심리학</span>
+                        <span class="block text-xs font-serif text-gold-500 tracking-widest mt-2" data-ko="- 인간 심리와 자산 -" data-en="- Mindset & Assets -">- 인간 심리와 자산 -</span>
                         <div class="w-12 h-[1px] bg-gold-500/50 mx-auto"></div>
                     </div>
                     <div class="flex justify-between items-end">
                         <span class="text-[10px] font-serif text-beige-300/80">REALITY BASIS</span>
-                        <span class="text-xs text-gold-500 font-serif">인문금융</span>
+                        <span class="text-xs text-gold-500 font-serif" data-ko="인문금융" data-en="Finance">인문금융</span>
                     </div>
                 </div>
             </div>
@@ -345,19 +355,19 @@
             <!-- Right Side: Book Details -->
             <div class="lg:col-span-7 space-y-6">
                 <div class="flex items-center space-x-2">
-                    <span class="px-3 py-1 bg-gold-500/10 text-gold-500 font-serif text-xs rounded-full">여정 2단계: 현실의 기초</span>
-                    <span class="text-xs text-beige-400 light:text-beige-700">| 자본 마인드셋</span>
+                    <span class="px-3 py-1 bg-gold-500/10 text-gold-500 font-serif text-xs rounded-full" data-ko="여정 2단계: 현실의 기초" data-en="Stage 2: Reality Foundations">여정 2단계: 현실의 기초</span>
+                    <span class="text-xs text-beige-400 light:text-beige-700" data-ko="| 자본 마인드셋" data-en="| Wealth Mindset">| 자본 마인드셋</span>
                 </div>
                 
-                <h2 class="serif-title text-3xl md:text-5xl font-black text-beige-100 light:text-beige-900">
+                <h2 class="serif-title text-3xl md:text-5xl font-black text-beige-100 light:text-beige-900" data-ko="돈의 심리학" data-en="The Psychology of Money">
                     돈의 심리학
                 </h2>
                 
-                <blockquote class="border-l-4 border-gold-500 pl-4 py-1 italic font-serif text-beige-300 light:text-beige-800 text-base md:text-lg">
+                <blockquote class="border-l-4 border-gold-500 pl-4 py-1 italic font-serif text-beige-300 light:text-beige-800 text-base md:text-lg" id="quote-block-2" data-ko='"돈에 있어 가장 중요한 기술은 만족하고 멈추는 법을 배우는 일이다."' data-en='"The hardest financial skill is getting the goalpost to stop moving."'>
                     "돈에 있어 가장 중요한 기술은 만족하고 멈추는 법을 배우는 일이다."
                 </blockquote>
 
-                <p class="text-beige-400 light:text-beige-700 text-sm leading-relaxed">
+                <p class="text-beige-400 light:text-beige-700 text-sm leading-relaxed" data-ko="자아의 평온함을 찾았다면, 이제 거친 파도가 휘몰아치는 현실 사회를 대비해야 합니다. 부와 금융은 단순한 숫자의 계산이 아니라 인간 심리와 태도의 산물입니다. 이 명작은 우리가 왜 충동적으로 돈을 쓰는지, 어떻게 진정한 의미의 독립(재정적 독립)을 일구어내는지에 대한 입체적 통찰을 선사합니다." data-en="Having restored your inner tranquility, you must now prepare for the demanding tides of real-world survival. True wealth is not a matter of high math but of human behavior and cognitive biases. This masterpiece illuminates why we consume impulsively and how to build sovereign independence.">
                     자아의 평온함을 찾았다면, 이제 거친 파도가 휘몰아치는 현실 사회를 대비해야 합니다. 부와 금융은 단순한 숫자의 계산이 아니라 인간 심리와 태도의 산물입니다. 이 명작은 우리가 왜 충동적으로 돈을 쓰는지, 어떻게 진정한 의미의 독립(재정적 독립)을 일구어내는지에 대한 입체적 통찰을 선사합니다.
                 </p>
 
@@ -365,25 +375,25 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
                     <div class="p-4 rounded-lg bg-navy-900 light:bg-white border border-gold-600/10">
                         <span class="font-bold text-gold-500 text-xs block mb-1">KEY CONCEPTS</span>
-                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1">시간을 통제하는 힘</h4>
-                        <p class="text-xs text-beige-400 light:text-beige-700">돈이 가져다주는 최고의 가치는 매일 내 시간을 뜻대로 쓰는 자유다.</p>
+                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1" data-ko="시간을 통제하는 힘" data-en="Control Over Time">시간을 통제하는 힘</h4>
+                        <p class="text-xs text-beige-400 light:text-beige-700" data-ko="돈이 가져다주는 최고의 가치는 매일 내 시간을 뜻대로 쓰는 자유다." data-en="The highest form of wealth is the ability to wake up every morning and do what you want.">돈이 가져다주는 최고의 가치는 매일 내 시간을 뜻대로 쓰는 자유다.</p>
                     </div>
                     <div class="p-4 rounded-lg bg-navy-900 light:bg-white border border-gold-600/10">
                         <span class="font-bold text-gold-500 text-xs block mb-1">ACTION PLAN</span>
-                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1">안전마진 설계하기</h4>
-                        <p class="text-xs text-beige-400 light:text-beige-700">실패가 파멸이 되지 않도록 영리한 버퍼와 예외를 마련하는 금융 전략.</p>
+                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1" data-ko="안전마진 설계하기" data-en="Design a Margin of Safety">안전마진 설계하기</h4>
+                        <p class="text-xs text-beige-400 light:text-beige-700" data-ko="실패가 파멸이 되지 않도록 영리한 버퍼와 예외를 마련하는 금융 전략." data-en="A strategy to build functional buffers to prevent simple setbacks from turning into ruins.">실패가 파멸이 되지 않도록 영리한 버퍼와 예외를 마련하는 금융 전략.</p>
                     </div>
                 </div>
 
                 <!-- Custom Quote Interactive Slideshow -->
                 <div class="pt-6">
                     <div class="p-4 rounded-lg border border-dashed border-gold-500/30 bg-navy-900/40">
-                        <span class="text-[10px] text-gold-500 uppercase tracking-widest font-bold">인생 구절 깊이 읽기</span>
+                        <span class="text-[10px] text-gold-500 uppercase tracking-widest font-bold" data-ko="인생 구절 깊이 읽기" data-en="Ponder Classic Verses">인생 구절 깊이 읽기</span>
                         <p id="quote2-text" class="font-serif text-sm text-beige-200 light:text-beige-800 mt-2 transition-all duration-300">
                             "진정한 부란 보이지 않는 것이다. 소비하기를 거절하고 자산에 남겨둔 돈의 결실이기 때문이다."
                         </p>
                         <button onclick="nextQuote(2)" class="mt-3 text-xs text-gold-500 flex items-center space-x-1 hover:text-gold-600 transition-colors">
-                            <span>다른 인사이트 구절</span>
+                            <span data-ko="다른 인사이트 구절" data-en="Another Insight Verse">다른 인사이트 구절</span>
                             <span>➔</span>
                         </button>
                     </div>
@@ -400,19 +410,19 @@
             <!-- Left Side: Book Details -->
             <div class="lg:col-span-7 space-y-6 order-2 lg:order-1">
                 <div class="flex items-center space-x-2">
-                    <span class="px-3 py-1 bg-gold-500/10 text-gold-500 font-serif text-xs rounded-full">여정 3단계: 삶의 완성</span>
-                    <span class="text-xs text-beige-400 light:text-beige-700">| 클래식 지혜</span>
+                    <span class="px-3 py-1 bg-gold-500/10 text-gold-500 font-serif text-xs rounded-full" data-ko="여정 3단계: 삶의 완성" data-en="Stage 3: Life Synthesis">여정 3단계: 삶의 완성</span>
+                    <span class="text-xs text-beige-400 light:text-beige-700" data-ko="| 클래식 지혜" data-en="| Classic Wisdom">| 클래식 지혜</span>
                 </div>
                 
-                <h2 class="serif-title text-3xl md:text-5xl font-black text-beige-100 light:text-beige-900">
+                <h2 class="serif-title text-3xl md:text-5xl font-black text-beige-100 light:text-beige-900" data-ko="괴테는 모든 것을 말했다" data-en="Goethe Said Everything">
                     괴테는 모든 것을 말했다
                 </h2>
                 
-                <blockquote class="border-l-4 border-gold-500 pl-4 py-1 italic font-serif text-beige-300 light:text-beige-800 text-base md:text-lg">
+                <blockquote class="border-l-4 border-gold-500 pl-4 py-1 italic font-serif text-beige-300 light:text-beige-800 text-base md:text-lg" id="quote-block-3" data-ko='"오늘이라는 날에 온전히 살아라. 그것이 내일을 창조하는 정석이다."' data-en='"Live completely in today. That is the gold standard for creating tomorrow."'>
                     "오늘이라는 날에 온전히 살아라. 그것이 내일을 창조하는 정석이다."
                 </blockquote>
 
-                <p class="text-beige-400 light:text-beige-700 text-sm leading-relaxed">
+                <p class="text-beige-400 light:text-beige-700 text-sm leading-relaxed" data-ko="내면의 지지대를 다지고, 물질적인 독립을 이루었다면 무엇이 남았을까요? 마지막 이정표는 삶의 균형과 방향을 잡아줄 궁극적인 고전의 철학입니다. 세기의 현인, 요한 볼프강 폰 괴테가 긴 생애 동안 수집하고 내뱉은 불후의 성찰들은 현대인들에게 흔들리지 않는 가치관과 인생을 조망하는 망원경을 안겨줍니다." data-en="Once you consolidate emotional resilience and financial independence, what remains? The final milestone is high-level classical philosophy to orient your balance. The timeless reflections of Johann Wolfgang von Goethe provide modern souls with rock-solid values and a cosmic telescope with which to view life.">
                     내면의 지지대를 다지고, 물질적인 독립을 이루었다면 무엇이 남았을까요? 마지막 이정표는 삶의 균형과 방향을 잡아줄 궁극적인 고전의 철학입니다. 세기의 현인, 요한 볼프강 폰 괴테가 긴 생애 동안 수집하고 내뱉은 불후의 성찰들은 현대인들에게 흔들리지 않는 가치관과 인생을 조망하는 망원경을 안겨줍니다.
                 </p>
 
@@ -420,25 +430,25 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
                     <div class="p-4 rounded-lg bg-navy-950/50 light:bg-white border border-gold-600/10">
                         <span class="font-bold text-gold-500 text-xs block mb-1">KEY CONCEPTS</span>
-                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1">이원적 조화(Duality)</h4>
-                        <p class="text-xs text-beige-400 light:text-beige-700">이성과 영혼, 낮과 밤, 현실과 꿈을 모두 수용하며 성장하기.</p>
+                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1" data-ko="이원적 조화(Duality)" data-en="Duality of Harmony">이원적 조화(Duality)</h4>
+                        <p class="text-xs text-beige-400 light:text-beige-700" data-ko="이성과 영혼, 낮과 밤, 현실과 꿈을 모두 수용하며 성장하기." data-en="Embracing and integrating reason and emotion, reality and dream, day and night.">이성과 영혼, 낮과 밤, 현실과 꿈을 모두 수용하며 성장하기.</p>
                     </div>
                     <div class="p-4 rounded-lg bg-navy-950/50 light:bg-white border border-gold-600/10">
                         <span class="font-bold text-gold-500 text-xs block mb-1">ACTION PLAN</span>
-                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1">매 순간의 지적 수렴</h4>
-                        <p class="text-xs text-beige-400 light:text-beige-700">어려움 속에서 도망치기보다 성장의 연마석으로 마주하기.</p>
+                        <h4 class="font-serif font-bold text-sm text-beige-200 light:text-beige-900 mb-1" data-ko="매 순간의 지적 수렴" data-en="Intellectual Convergence">매 순간의 지적 수렴</h4>
+                        <p class="text-xs text-beige-400 light:text-beige-700" data-ko="어려움 속에서 도망치기보다 성장의 연마석으로 마주하기." data-en="Treating everyday hurdles not as distractions but as grindstones for soul-forging.">어려움 속에서 도망치기보다 성장의 연마석으로 마주하기.</p>
                     </div>
                 </div>
 
                 <!-- Custom Quote Interactive Slideshow -->
                 <div class="pt-6">
                     <div class="p-4 rounded-lg border border-dashed border-gold-500/30 bg-navy-950/20">
-                        <span class="text-[10px] text-gold-500 uppercase tracking-widest font-bold">인생 구절 깊이 읽기</span>
+                        <span class="text-[10px] text-gold-500 uppercase tracking-widest font-bold" data-ko="인생 구절 깊이 읽기" data-en="Ponder Classic Verses">인생 구절 깊이 읽기</span>
                         <p id="quote3-text" class="font-serif text-sm text-beige-200 light:text-beige-800 mt-2 transition-all duration-300">
                             "삶을 제대로 즐기기 위해서는 인생의 명암을 고르게 비춰주는 철학이라는 등불이 반드시 필요하다."
                         </p>
                         <button onclick="nextQuote(3)" class="mt-3 text-xs text-gold-500 flex items-center space-x-1 hover:text-gold-600 transition-colors">
-                            <span>다른 인사이트 구절</span>
+                            <span data-ko="다른 인사이트 구절" data-en="Another Insight Verse">다른 인사이트 구절</span>
                             <span>➔</span>
                         </button>
                     </div>
@@ -454,13 +464,13 @@
                         <span>WISDOM</span>
                     </div>
                     <div class="my-auto text-center space-y-4">
-                        <span class="block text-2xl font-black serif-title text-beige-50 leading-tight">괴테는<br>모든 것을<br>말했다</span>
-                        <span class="block text-xs font-serif text-gold-500 tracking-widest mt-2">- 인생과 철학 -</span>
+                        <span class="block text-2xl font-black serif-title text-beige-50 leading-tight" data-ko="괴테는<br>모든 것을<br>말했다" data-en="Goethe<br>Said<br>Everything">괴테는<br>모든 것을<br>말했다</span>
+                        <span class="block text-xs font-serif text-gold-500 tracking-widest mt-2" data-ko="- 인생과 철학 -" data-en="- Life & Philosophy -">- 인생과 철학 -</span>
                         <div class="w-12 h-[1px] bg-gold-500/50 mx-auto"></div>
                     </div>
                     <div class="flex justify-between items-end">
                         <span class="text-[10px] font-serif text-beige-300/80">ULTIMATE INTEGRATION</span>
-                        <span class="text-xs text-gold-500 font-serif">고전지혜</span>
+                        <span class="text-xs text-gold-500 font-serif" data-ko="고전지혜" data-en="Wisdom">고전지혜</span>
                     </div>
                 </div>
             </div>
@@ -472,9 +482,9 @@
 <section id="journal" class="py-24 bg-gradient-to-b from-navy-950 via-navy-900 to-navy-950 light:from-beige-50 light:via-beige-100 light:to-beige-50 theme-transition scroll-mt-24">
     <div class="max-w-4xl mx-auto px-6 text-center space-y-12">
         <div class="space-y-4">
-            <span class="text-xs font-bold text-gold-500 uppercase tracking-widest">INTERACTIVE RETROSPECTIVE</span>
-            <h2 class="serif-title text-3xl md:text-5xl font-bold text-beige-100 light:text-beige-900">성장 일지 한 줄 채우기</h2>
-            <p class="max-w-2xl mx-auto text-sm text-beige-300 light:text-beige-800 font-light font-serif">
+            <span class="text-xs font-bold text-gold-500 uppercase tracking-widest" data-ko="인터랙티브 회고" data-en="INTERACTIVE RETROSPECTIVE">인터랙티브 회고</span>
+            <h2 class="serif-title text-3xl md:text-5xl font-bold text-beige-100 light:text-beige-900" data-ko="성장 일지 한 줄 채우기" data-en="Write Your Growth Journal">성장 일지 한 줄 채우기</h2>
+            <p class="max-w-2xl mx-auto text-sm text-beige-300 light:text-beige-800 font-light font-serif" data-ko="소중한 세 가지 이정표를 바탕으로 현재 나의 마음, 현실적 태도, 미래의 지혜를 한 문장씩 되돌아보세요. 나의 생각이 고귀한 디지털 책갈피 이정표 카드로 탄생합니다." data-en="Reflect on your heart, real-world attitude, and future wisdom based on these three precious milestones. Your insights will be converted into an elegant, custom digital bookmark card.">
                 소중한 세 가지 이정표를 바탕으로 현재 나의 마음, 현실적 태도, 미래의 지혜를 한 문장씩 되돌아보세요.<br>
                 나의 생각이 고귀한 <span class="text-gold-500">디지털 책갈피 이정표 카드</span>로 탄생합니다.
             </p>
@@ -482,40 +492,49 @@
 
         <!-- Journal Interactive Board -->
         <div class="bg-navy-900 light:bg-white border border-gold-600/20 rounded-2xl p-6 md:p-10 text-left shadow-2xl relative">
-            <div class="absolute top-4 right-4 text-[10px] text-gold-500 uppercase tracking-wider font-mono">My Inner Milestone Creator</div>
+            <div class="absolute top-4 right-4 text-[10px] text-gold-500 uppercase tracking-wider font-mono" data-ko="나만의 인생 이정표 제작소" data-en="My Inner Milestone Creator">나만의 인생 이정표 제작소</div>
             
             <div class="space-y-8">
                 <!-- Step 1 input -->
                 <div class="space-y-2">
-                    <label class="block font-serif text-sm font-semibold text-gold-500">
+                    <label class="block font-serif text-sm font-semibold text-gold-500 animate-pulse" data-ko="1단계. [마음 성찰] 오늘 하루 나의 마음은 어떤 리듬으로 흘렀나요?" data-en="Step 1. [Mind] What rhythm did your mind follow today?">
                         1단계. [마음 성찰] 오늘 하루 나의 마음은 어떤 리듬으로 흘렀나요?
                     </label>
-                    <input type="text" id="journalStep1" placeholder="예: 소란스러움 속에서 잠시 침묵하며 마음을 가만히 내려놓은 편안한 날이었습니다." 
+                    <input type="text" id="journalStep1" 
+                           data-ko-placeholder="예: 소란스러움 속에서 잠시 침묵하며 마음을 가만히 내려놓은 편안한 날이었습니다." 
+                           data-en-placeholder="e.g. It was a calm day where I silenced the external chaos and rested my mind peacefully."
+                           placeholder="예: 소란스러움 속에서 잠시 침묵하며 마음을 가만히 내려놓은 편안한 날이었습니다." 
                            class="w-full px-4 py-3 rounded-lg bg-navy-950 light:bg-beige-50 border border-gold-600/20 text-beige-100 light:text-beige-900 placeholder-beige-300/40 focus:outline-none focus:border-gold-500 text-sm transition-all">
                 </div>
 
                 <!-- Step 2 input -->
                 <div class="space-y-2">
-                    <label class="block font-serif text-sm font-semibold text-gold-500">
+                    <label class="block font-serif text-sm font-semibold text-gold-500 animate-pulse" data-ko="2단계. [자산 마인드] 충동과 비교를 이겨내고 다진 오늘의 올바른 자산 태도는?" data-en="Step 2. [Wealth] What was your sovereign financial attitude today?">
                         2단계. [자산 마인드] 충동과 비교를 이겨내고 다진 오늘의 올바른 자산 태도는?
                     </label>
-                    <input type="text" id="journalStep2" placeholder="예: 불필요한 비교 지출 대신 내 시간을 사기 위한 작은 절약을 실천했습니다." 
+                    <input type="text" id="journalStep2" 
+                           data-ko-placeholder="예: 불필요한 비교 지출 대신 내 시간을 사기 위한 작은 절약을 실천했습니다." 
+                           data-en-placeholder="e.g. Instead of comparing myself with others, I chose mindful saving to buy my future freedom."
+                           placeholder="예: 불필요한 비교 지출 대신 내 시간을 사기 위한 작은 절약을 실천했습니다." 
                            class="w-full px-4 py-3 rounded-lg bg-navy-950 light:bg-beige-50 border border-gold-600/20 text-beige-100 light:text-beige-900 placeholder-beige-300/40 focus:outline-none focus:border-gold-500 text-sm transition-all">
                 </div>
 
                 <!-- Step 3 input -->
                 <div class="space-y-2">
-                    <label class="block font-serif text-sm font-semibold text-gold-500">
+                    <label class="block font-serif text-sm font-semibold text-gold-500 animate-pulse" data-ko="3단계. [인생관 정립] 삶을 넓고 유연하게 바라보기 위해 어떤 지혜가 필요할까요?" data-en="Step 3. [Wisdom] What classical advice do you need to look at life flexibly?">
                         3단계. [인생관 정립] 삶을 넓고 유연하게 바라보기 위해 어떤 지혜가 필요할까요?
                     </label>
-                    <input type="text" id="journalStep3" placeholder="예: 흔들리는 현실 속에서도 매 순간 지혜라는 불빛을 잃지 않고 조화롭게 걷고 싶습니다." 
+                    <input type="text" id="journalStep3" 
+                           data-ko-placeholder="예: 흔들리는 현실 속에서도 매 순간 지혜라는 불빛을 잃지 않고 조화롭게 걷고 싶습니다." 
+                           data-en-placeholder="e.g. Even amidst shifting realities, I want to walk harmoniously without losing the guide-light of wisdom."
+                           placeholder="예: 흔들리는 현실 속에서도 매 순간 지혜라는 불빛을 잃지 않고 조화롭게 걷고 싶습니다." 
                            class="w-full px-4 py-3 rounded-lg bg-navy-950 light:bg-beige-50 border border-gold-600/20 text-beige-100 light:text-beige-900 placeholder-beige-300/40 focus:outline-none focus:border-gold-500 text-sm transition-all">
                 </div>
             </div>
 
             <!-- Generate Button -->
             <div class="pt-8 text-center">
-                <button onclick="generateMilestoneCard()" class="px-8 py-3 bg-gold-500 hover:bg-gold-600 text-navy-950 font-serif font-bold rounded-lg shadow-lg hover:shadow-gold-500/30 transition-all duration-300 text-sm uppercase tracking-wide">
+                <button onclick="generateMilestoneCard()" class="px-8 py-3 bg-gold-500 hover:bg-gold-600 text-navy-950 font-serif font-bold rounded-lg shadow-lg hover:shadow-gold-500/30 transition-all duration-300 text-sm uppercase tracking-wide" data-ko="나만의 이정표 카드 발급하기" data-en="Issue My Milestone Bookmark">
                     나만의 이정표 카드 발급하기
                 </button>
             </div>
@@ -528,45 +547,45 @@
                 <div class="absolute inset-2 border border-dashed border-gold-500/20 rounded-lg pointer-events-none"></div>
                 
                 <div class="flex justify-between items-center mb-6">
-                    <span class="text-[10px] font-bold text-gold-500 uppercase tracking-widest font-serif">GROWTH CERTIFICATE</span>
+                    <span class="text-[10px] font-bold text-gold-500 uppercase tracking-widest font-serif" data-ko="성장 증서" data-en="GROWTH CERTIFICATE">성장 증서</span>
                     <span id="currentDate" class="text-[10px] text-beige-400 light:text-beige-700"></span>
                 </div>
                 
-                <h3 class="serif-title text-2xl font-bold text-center text-gold-500 mb-6">나의 인생 이정표</h3>
+                <h3 class="serif-title text-2xl font-bold text-center text-gold-500 mb-6" data-ko="나의 인생 이정표" data-en="My Life Milestones">나의 인생 이정표</h3>
                 
                 <div class="space-y-6 relative">
                     <div class="space-y-1">
-                        <span class="text-[10px] uppercase font-bold text-gold-500">Step 1. 마음의 조율</span>
+                        <span class="text-[10px] uppercase font-bold text-gold-500" data-ko="Step 1. 마음의 조율" data-en="Step 1. Inner Alignment">Step 1. 마음의 조율</span>
                         <p id="printStep1" class="font-serif text-sm text-beige-200 light:text-beige-800 italic leading-relaxed"></p>
                     </div>
                     <div class="space-y-1">
-                        <span class="text-[10px] uppercase font-bold text-gold-500">Step 2. 현실의 토대</span>
+                        <span class="text-[10px] uppercase font-bold text-gold-500" data-ko="Step 2. 현실의 토대" data-en="Step 2. Foundation of Reality">Step 2. 현실의 토대</span>
                         <p id="printStep2" class="font-serif text-sm text-beige-200 light:text-beige-800 italic leading-relaxed"></p>
                     </div>
                     <div class="space-y-1">
-                        <span class="text-[10px] uppercase font-bold text-gold-500">Step 3. 고전의 완성</span>
+                        <span class="text-[10px] uppercase font-bold text-gold-500" data-ko="Step 3. 고전의 완성" data-en="Step 3. Philosophical Wholeness">Step 3. 고전의 완성</span>
                         <p id="printStep3" class="font-serif text-sm text-beige-200 light:text-beige-800 italic leading-relaxed"></p>
                     </div>
                 </div>
 
-                <div class="mt-8 pt-6 border-t border-gold-500/20 flex flex-col items-center space-y-2">
-                    <span class="text-[9px] text-beige-400 light:text-beige-700 font-light tracking-widest">"마음, 부, 지혜를 채울 세 이정표와 함께"</span>
-                    <span class="text-xs text-gold-500 font-serif font-bold">인생 독자 서재 발급</span>
+                <div class="mt-8 pt-6 border-t border-gold-500/20 flex flex-col items-center space-y-2 text-center">
+                    <span class="text-[9px] text-beige-400 light:text-beige-700 font-light tracking-widest" data-ko='"마음, 부, 지혜를 채울 세 이정표와 함께"' data-en='"With the Three Milestones of Mind, Wealth, and Wisdom"'>"마음, 부, 지혜를 채울 세 이정표와 함께"</span>
+                    <span class="text-xs text-gold-500 font-serif font-bold" data-ko="인생 독자 서재 발급" data-en="Issued by Milestone Digital Library">인생 독자 서재 발급</span>
                 </div>
             </div>
 
             <!-- Utilities for card: Copy text or save alert -->
             <div class="flex justify-center space-x-4 mt-6">
-                <button onclick="copyCardContent()" class="px-5 py-2 border border-gold-500 text-gold-500 font-serif text-xs rounded-full hover:bg-gold-500 hover:text-navy-950 transition-all">
+                <button onclick="copyCardContent()" class="px-5 py-2 border border-gold-500 text-gold-500 font-serif text-xs rounded-full hover:bg-gold-500 hover:text-navy-950 transition-all" data-ko="텍스트 복사하기" data-en="Copy Bookmark Text">
                     텍스트 복사하기
                 </button>
-                <button onclick="resetJournal()" class="px-5 py-2 text-beige-400 light:text-beige-700 hover:text-gold-500 text-xs transition-all font-serif">
+                <button onclick="resetJournal()" class="px-5 py-2 text-beige-400 light:text-beige-700 hover:text-gold-500 text-xs transition-all font-serif" data-ko="다시 작성하기" data-en="Reset Values">
                     다시 작성하기
                 </button>
             </div>
             
             <div id="toastMessage" class="hidden mt-4 text-xs text-gold-500 bg-navy-900 border border-gold-500/20 py-2 px-4 rounded-full inline-block animate-pulse">
-                이정표 텍스트가 클립보드에 복사되었습니다! 🕯️
+                <span data-ko="이정표 텍스트가 클립보드에 복사되었습니다! 🕯️" data-en="Milestone text has been copied to your clipboard! 🕯️">이정표 텍스트가 클립보드에 복사되었습니다! 🕯️</span>
             </div>
         </div>
     </div>
@@ -575,7 +594,7 @@
 <!-- BOOK PURCHASE LINKS & CTAs -->
 <section class="py-16 bg-navy-900 light:bg-beige-100 border-t border-gold-600/10 theme-transition">
     <div class="max-w-6xl mx-auto px-6 md:px-12 text-center">
-        <h2 class="serif-title text-2xl md:text-3xl font-bold text-beige-100 light:text-beige-900 mb-8">
+        <h2 class="serif-title text-2xl md:text-3xl font-bold text-beige-100 light:text-beige-900 mb-8" data-ko="인생을 밝힐 세 가지 도서 정보 자세히 보기" data-en="Detailed Look at the Three Life-Altering Masterpieces">
             인생을 밝힐 세 가지 도서 정보 자세히 보기
         </h2>
         
@@ -583,11 +602,11 @@
             <!-- Book Link Card 1 -->
             <div class="bg-navy-950 light:bg-white border border-gold-500/20 rounded-xl p-6 flex flex-col justify-between space-y-4 hover:border-gold-500 transition-all duration-300">
                 <div class="space-y-2">
-                    <span class="text-[10px] text-gold-500 tracking-wider font-semibold font-serif block">Ⅰ. 내면 성찰</span>
-                    <h3 class="serif-title font-bold text-lg text-beige-100 light:text-beige-900">영혼의 왈츠</h3>
-                    <p class="text-xs text-beige-400 light:text-beige-700">진정한 나 자신을 찾아 마음을 다독이는 아름다운 선율의 책</p>
+                    <span class="text-[10px] text-gold-500 tracking-wider font-semibold font-serif block" data-ko="Ⅰ. 내면 성찰" data-en="Ⅰ. Self-Reflection">Ⅰ. 내면 성찰</span>
+                    <h3 class="serif-title font-bold text-lg text-beige-100 light:text-beige-900" data-ko="영혼의 왈츠" data-en="Waltz of the Soul">영혼의 왈츠</h3>
+                    <p class="text-xs text-beige-400 light:text-beige-700" data-ko="진정한 나 자신을 찾아 마음을 다독이는 아름다운 선율의 책" data-en="A beautiful, melodic piece to comfort your heart and find your true self.">진정한 나 자신을 찾아 마음을 다독이는 아름다운 선율의 책</p>
                 </div>
-                <button onclick="openBookInfo('영혼의 왈츠')" class="w-full py-2 bg-gold-500/10 hover:bg-gold-500 text-gold-500 hover:text-navy-950 text-xs font-serif rounded-lg border border-gold-500/20 transition-all">
+                <button onclick="openBookInfo('영혼의 왈츠')" class="w-full py-2 bg-gold-500/10 hover:bg-gold-500 text-gold-500 hover:text-navy-950 text-xs font-serif rounded-lg border border-gold-500/20 transition-all" data-ko="자세히 보기" data-en="Read Details">
                     자세히 보기
                 </button>
             </div>
@@ -595,11 +614,11 @@
             <!-- Book Link Card 2 -->
             <div class="bg-navy-950 light:bg-white border border-gold-500/20 rounded-xl p-6 flex flex-col justify-between space-y-4 hover:border-gold-500 transition-all duration-300">
                 <div class="space-y-2">
-                    <span class="text-[10px] text-gold-500 tracking-wider font-semibold font-serif block">Ⅱ. 현실 자산</span>
-                    <h3 class="serif-title font-bold text-lg text-beige-100 light:text-beige-900">돈의 심리학</h3>
-                    <p class="text-xs text-beige-400 light:text-beige-700">부와 시간의 통제권을 획득하는 가장 인문학적인 해법</p>
+                    <span class="text-[10px] text-gold-500 tracking-wider font-semibold font-serif block" data-ko="Ⅱ. 현실 자산" data-en="Ⅱ. Asset Management">Ⅱ. 현실 자산</span>
+                    <h3 class="serif-title font-bold text-lg text-beige-100 light:text-beige-900" data-ko="돈의 심리학" data-en="The Psychology of Money">돈의 심리학</h3>
+                    <p class="text-xs text-beige-400 light:text-beige-700" data-ko="부와 시간의 통제권을 획득하는 가장 인문학적인 해법" data-en="The most humanistic approach to reclaiming sovereign control of wealth and time.">부와 시간의 통제권을 획득하는 가장 인문학적인 해법</p>
                 </div>
-                <button onclick="openBookInfo('돈의 심리학')" class="w-full py-2 bg-gold-500/10 hover:bg-gold-500 text-gold-500 hover:text-navy-950 text-xs font-serif rounded-lg border border-gold-500/20 transition-all">
+                <button onclick="openBookInfo('돈의 심리학')" class="w-full py-2 bg-gold-500/10 hover:bg-gold-500 text-gold-500 hover:text-navy-950 text-xs font-serif rounded-lg border border-gold-500/20 transition-all" data-ko="자세히 보기" data-en="Read Details">
                     자세히 보기
                 </button>
             </div>
@@ -607,11 +626,11 @@
             <!-- Book Link Card 3 -->
             <div class="bg-navy-950 light:bg-white border border-gold-500/20 rounded-xl p-6 flex flex-col justify-between space-y-4 hover:border-gold-500 transition-all duration-300">
                 <div class="space-y-2">
-                    <span class="text-[10px] text-gold-500 tracking-wider font-semibold font-serif block">Ⅲ. 철학 완성</span>
-                    <h3 class="serif-title font-bold text-lg text-beige-100 light:text-beige-900">괴테는 말했다</h3>
-                    <p class="text-xs text-beige-400 light:text-beige-700">대문호 괴테가 평생에 걸쳐 쌓아 올린 삶의 절대적인 나침반</p>
+                    <span class="text-[10px] text-gold-500 tracking-wider font-semibold font-serif block" data-ko="Ⅲ. 철학 완성" data-en="Ⅲ. Soul Integration">Ⅲ. 철학 완성</span>
+                    <h3 class="serif-title font-bold text-lg text-beige-100 light:text-beige-900" data-ko="괴테는 말했다" data-en="Goethe Said Everything">괴테는 말했다</h3>
+                    <p class="text-xs text-beige-400 light:text-beige-700" data-ko="대문호 괴테가 평생에 걸쳐 쌓아 올린 삶의 절대적인 나침반" data-en="An absolute coordinate system of life compiled by the literary master Goethe.">대문호 괴테가 평생에 걸쳐 쌓아 올린 삶의 절대적인 나침반</p>
                 </div>
-                <button onclick="openBookInfo('괴테는 모든 것을 말했다')" class="w-full py-2 bg-gold-500/10 hover:bg-gold-500 text-gold-500 hover:text-navy-950 text-xs font-serif rounded-lg border border-gold-500/20 transition-all">
+                <button onclick="openBookInfo('괴테는 모든 것을 말했다')" class="w-full py-2 bg-gold-500/10 hover:bg-gold-500 text-gold-500 hover:text-navy-950 text-xs font-serif rounded-lg border border-gold-500/20 transition-all" data-ko="자세히 보기" data-en="Read Details">
                     자세히 보기
                 </button>
             </div>
@@ -632,16 +651,16 @@
                     <p id="modalBookDesc" class="text-sm text-beige-300 light:text-beige-800 leading-relaxed font-serif">도서 상세 설명</p>
                     
                     <div class="p-4 bg-navy-950 light:bg-beige-50 rounded-lg space-y-2">
-                        <span class="text-xs font-bold text-gold-500">도서 추천 대상</span>
+                        <span class="text-xs font-bold text-gold-500" data-ko="도서 추천 대상" data-en="Target Readers">도서 추천 대상</span>
                         <p id="modalBookTarget" class="text-xs text-beige-400 light:text-beige-700 leading-relaxed"></p>
                     </div>
 
                     <!-- Book purchase link trigger -->
                     <div class="pt-4 flex space-x-2">
-                        <button onclick="simulatePurchase()" class="flex-1 py-3 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold font-serif text-xs rounded-lg text-center tracking-wide transition-colors">
+                        <button onclick="simulatePurchase()" class="flex-1 py-3 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold font-serif text-xs rounded-lg text-center tracking-wide transition-colors" data-ko="교보문고에서 확인하기" data-en="Check on Online Bookstore">
                             교보문고에서 확인하기
                         </button>
-                        <button onclick="closeBookModal()" class="px-4 py-3 bg-navy-800 light:bg-beige-200 text-beige-300 light:text-beige-800 text-xs font-serif rounded-lg transition-colors">
+                        <button onclick="closeBookModal()" class="px-4 py-3 bg-navy-800 light:bg-beige-200 text-beige-300 light:text-beige-800 text-xs font-serif rounded-lg transition-colors" data-ko="닫기" data-en="Close">
                             닫기
                         </button>
                     </div>
@@ -656,8 +675,8 @@
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
         <!-- Brand Info -->
         <div class="text-center md:text-left space-y-2">
-            <span class="serif-title text-gold-500 font-bold tracking-wider">세 이정표 TRILOGY</span>
-            <p class="text-[11px] text-beige-400 light:text-beige-700 font-serif">
+            <span class="serif-title text-gold-500 font-bold tracking-wider" data-ko="세 이정표 TRILOGY" data-en="Three Milestones TRILOGY">세 이정표 TRILOGY</span>
+            <p class="text-[11px] text-beige-400 light:text-beige-700 font-serif" data-ko="본 웹사이트는 도서 브랜딩 목적의 가상 큐레이션 웹사이트입니다. 선택된 도서: 《영혼의 왈츠》, 《돈의 심리학》, 《괴테는 모든 것을 말했다》" data-en="This website is a virtual curation branding site for book promotion. Curated books: 'Waltz of the Soul', 'The Psychology of Money', 'Goethe Said Everything'">
                 본 웹사이트는 도서 브랜딩 목적의 가상 큐레이션 웹사이트입니다.<br>
                 선택된 도서: 《영혼의 왈츠》, 《돈의 심리학》, 《괴테는 모든 것을 말했다》
             </p>
@@ -665,8 +684,8 @@
 
         <!-- Social / Links -->
         <div class="flex space-x-6 text-xs font-serif">
-            <a href="#intro" class="hover:text-gold-500 transition-colors">성장론</a>
-            <a href="#journal" class="hover:text-gold-500 transition-colors">독서기록</a>
+            <a href="#intro" class="hover:text-gold-500 transition-colors" data-ko="성장론" data-en="Evolution">성장론</a>
+            <a href="#journal" class="hover:text-gold-500 transition-colors" data-ko="독서기록" data-en="Retrospective">독서기록</a>
             <span class="text-gold-600/20">|</span>
             <span class="text-gold-500">© 2026 Milestone Digital Library.</span>
         </div>
@@ -674,56 +693,125 @@
 </footer>
 
 <script>
-    // Theme logic: "Study mode" (Light Cream Beige vs Deep Dark Navy)
+    // Global State for Language ('ko' or 'en')
+    let currentLang = 'ko';
+
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themeText = document.getElementById('themeText');
     const themeIcon = document.getElementById('themeIcon');
+    const langToggleBtn = document.getElementById('langToggleBtn');
+    const langText = document.getElementById('langText');
     let isDark = true;
 
+    // Theme Switch Logic
     themeToggleBtn.addEventListener('click', () => {
         isDark = !isDark;
         if (isDark) {
             document.documentElement.classList.remove('light');
-            themeText.innerText = "밤의 서재";
             themeIcon.innerText = "🌙";
+            updateThemeLabel();
         } else {
             document.documentElement.classList.add('light');
-            themeText.innerText = "낮의 서재";
             themeIcon.innerText = "☀️";
+            updateThemeLabel();
         }
     });
 
-    // Custom quotes database for the three books
+    function updateThemeLabel() {
+        if (currentLang === 'ko') {
+            themeText.innerText = isDark ? "밤의 서재" : "낮의 서재";
+        } else {
+            themeText.innerText = isDark ? "Night Mood" : "Day Mood";
+        }
+    }
+
+    // Language Swapper Engine
+    langToggleBtn.addEventListener('click', () => {
+        currentLang = (currentLang === 'ko') ? 'en' : 'ko';
+        applyLanguage(currentLang);
+    });
+
+    function applyLanguage(lang) {
+        // Toggle all text elements with data-ko / data-en
+        document.querySelectorAll('[data-ko]').forEach(el => {
+            el.innerHTML = el.getAttribute(`data-${lang}`);
+        });
+
+        // Toggle placeholders
+        document.querySelectorAll('[data-ko-placeholder]').forEach(el => {
+            el.placeholder = el.getAttribute(`data-${lang}-placeholder`);
+        });
+
+        // Update Document Title
+        document.title = document.querySelector('title').getAttribute(`data-${lang}`);
+
+        // Update GNB active indicators
+        langText.innerText = lang === 'ko' ? "KO | EN" : "EN | KO";
+        updateThemeLabel();
+
+        // Refresh quote slide output dynamically to prevent language discrepancy
+        refreshActiveQuotes();
+    }
+
+    // Custom quotes database for both languages
     const quotesData = {
-        1: [
-            "행복은 손에 쥐고 있는 것보다, 소리 없이 흘러가는 영혼의 리듬을 알아채는 순간에 깃든다.",
-            "마음의 소란에 대답하지 마라. 조용히 그 바람이 잦아들 때까지 그저 흘러가게 두어라.",
-            "가장 훌륭한 예술은 마주한 내면의 고독을 받아들이고 아름답게 왈츠를 추는 것이다."
-        ],
-        2: [
-            "진정한 부란 보이지 않는 것이다. 소비하기를 거절하고 자산에 남겨둔 돈의 결실이기 때문이다.",
-            "우리가 갈망하는 것은 럭셔리한 자동차가 아닌, 내 삶의 주권을 내가 온전히 쥐는 완전한 자유다.",
-            "금융 시장에서의 승리는 지능이 높은 사람이 아니라 최악의 순간에 묵묵히 버텨낸 온화한 태도의 사람이 차지한다."
-        ],
-        3: [
-            "삶을 제대로 즐기기 위해서는 인생의 명암을 고르게 비춰주는 철학이라는 등불이 반드시 필요하다.",
-            "눈물을 흘리며 빵을 먹어보지 못한 사람은 인생이 선사하는 영광의 참맛을 배울 자격이 없다.",
-            "지식만으로는 부족하다. 그것을 우리 삶에 직접 활용해 움직여야 비로소 가치가 살아난다."
-        ]
+        ko: {
+            1: [
+                "행복은 손에 쥐고 있는 것보다, 소리 없이 흘러가는 영혼의 리듬을 알아채는 순간에 깃든다.",
+                "마음의 소란에 대답하지 마라. 조용히 그 바람이 잦아들 때까지 그저 흘러가게 두어라.",
+                "가장 훌륭한 예술은 마주한 내면의 고독을 받아들이고 아름답게 왈츠를 추는 것이다."
+            ],
+            2: [
+                "진정한 부란 보이지 않는 것이다. 소비하기를 거절하고 자산에 남겨둔 돈의 결실이기 때문이다.",
+                "우리가 갈망하는 것은 럭셔리한 자동차가 아닌, 내 삶의 주권을 내가 온전히 쥐는 완전한 자유다.",
+                "금융 시장에서의 승리는 지능이 높은 사람이 아니라 최악의 순간에 묵묵히 버텨낸 온화한 태도의 사람이 차지한다."
+            ],
+            3: [
+                "삶을 제대로 즐기기 위해서는 인생의 명암을 고르게 비춰주는 철학이라는 등불이 반드시 필요하다.",
+                "눈물을 흘리며 빵을 먹어보지 못한 사람은 인생이 선사하는 영광의 참맛을 배울 자격이 없다.",
+                "지식만으로는 부족하다. 그것을 우리 삶에 직접 활용해 움직여야 비로소 가치가 살아난다."
+            ]
+        },
+        en: {
+            1: [
+                "Happiness is found not in clutching onto things, but in recognizing the silent, flowing rhythm of your soul.",
+                "Do not respond to the clutter of the mind. Let it float away gracefully until the tempest subsides.",
+                "The finest art in life is acknowledging deep solitude and dancing a magnificent waltz with it."
+            ],
+            2: [
+                "True wealth is what you don't see. It is the result of choosing not to buy things today to preserve tomorrow's freedom.",
+                "What we crave is not the luxurious carriage, but the absolute sovereignty to run our own hours.",
+                "Victory in financial markets belongs not to the genius, but to the mild-tempered soul who endures when others panic."
+            ],
+            3: [
+                "To thoroughly enjoy life, one must light the candle of philosophy to balance both the shadows and highlights.",
+                "He who has never eaten his bread in tears knows not the heavenly and glorious taste of living.",
+                "Knowing is not enough; we must apply. Willing is not enough; we must act."
+            ]
+        }
     };
 
     let quoteIndices = { 1: 0, 2: 0, 3: 0 };
 
     function nextQuote(bookId) {
-        quoteIndices[bookId] = (quoteIndices[bookId] + 1) % quotesData[bookId].length;
+        quoteIndices[bookId] = (quoteIndices[bookId] + 1) % quotesData[currentLang][bookId].length;
         const targetElement = document.getElementById(`quote${bookId}-text`);
         
-        // Soft animation transition
         targetElement.style.opacity = '0';
         setTimeout(() => {
-            targetElement.innerText = `"${quotesData[bookId][quoteIndices[bookId]]}"`;
+            targetElement.innerText = `"${quotesData[currentLang][bookId][quoteIndices[bookId]]}"`;
             targetElement.style.opacity = '1';
         }, 150);
+    }
+
+    function refreshActiveQuotes() {
+        // Soft refresh when language changes
+        for (let bookId = 1; bookId <= 3; bookId++) {
+            const targetElement = document.getElementById(`quote${bookId}-text`);
+            if (targetElement) {
+                targetElement.innerText = `"${quotesData[currentLang][bookId][quoteIndices[bookId]]}"`;
+            }
+        }
     }
 
     // Scroll progress indicators matching step badges
@@ -731,19 +819,16 @@
         const book1Pos = document.getElementById('book1').getBoundingClientRect().top;
         const book2Pos = document.getElementById('book2').getBoundingClientRect().top;
         const book3Pos = document.getElementById('book3').getBoundingClientRect().top;
-        const journalPos = document.getElementById('journal').getBoundingClientRect().top;
 
         const b1Badge = document.getElementById('step1-badge');
         const b2Badge = document.getElementById('step2-badge');
         const b3Badge = document.getElementById('step3-badge');
 
-        // Reset all to un-active state
         [b1Badge, b2Badge, b3Badge].forEach(b => {
             b.classList.remove('bg-gold-500', 'text-navy-950');
             b.classList.add('bg-navy-800', 'text-beige-300');
         });
 
-        // Highlight based on current position in screen
         if (book3Pos < 100) {
             b3Badge.classList.add('bg-gold-500', 'text-navy-950');
         } else if (book2Pos < 100) {
@@ -755,24 +840,29 @@
 
     // Journaling interactive functionality
     function generateMilestoneCard() {
-        const s1Val = document.getElementById('journalStep1').value.trim() || "나 자신과 마주하며 영혼의 리듬을 편안하게 되찾았습니다.";
-        const s2Val = document.getElementById('journalStep2').value.trim() || "내 시간을 더 풍요롭게 확보하기 위해 가치 있는 소비를 실천하겠습니다.";
-        const s3Val = document.getElementById('journalStep3').value.trim() || "괴테의 조언처럼, 매일의 명암을 아름답게 수용하며 성장해 나가겠습니다.";
+        const s1Placeholder = currentLang === 'ko' ? "나 자신과 마주하며 영혼의 리듬을 편안하게 되찾았습니다." : "I met with myself and peacefully reclaimed the rhythm of my soul.";
+        const s2Placeholder = currentLang === 'ko' ? "내 시간을 더 풍요롭게 확보하기 위해 가치 있는 소비를 실천하겠습니다." : "I will practice value-based frugality to secure sovereignty over my daily hours.";
+        const s3Placeholder = currentLang === 'ko' ? "괴테의 조언처럼, 매일의 명암을 아름답게 수용하며 성장해 나가겠습니다." : "As Goethe advised, I will grow by beautifully accepting both the shadows and highlights of life.";
+
+        const s1Val = document.getElementById('journalStep1').value.trim() || s1Placeholder;
+        const s2Val = document.getElementById('journalStep2').value.trim() || s2Placeholder;
+        const s3Val = document.getElementById('journalStep3').value.trim() || s3Placeholder;
 
         document.getElementById('printStep1').innerText = `"${s1Val}"`;
         document.getElementById('printStep2').innerText = `"${s2Val}"`;
         document.getElementById('printStep3').innerText = `"${s3Val}"`;
 
-        // Set Date
+        // Set Localized Date
         const today = new Date();
-        const formattedDate = `${today.getFullYear()}. ${String(today.getMonth() + 1).padStart(2, '0')}. ${String(today.getDate()).padStart(2, '0')}`;
+        const formattedDate = currentLang === 'ko' 
+            ? `${today.getFullYear()}. ${String(today.getMonth() + 1).padStart(2, '0')}. ${String(today.getDate()).padStart(2, '0')}`
+            : today.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            
         document.getElementById('currentDate').innerText = formattedDate;
 
-        // Visual roll down to card
         const cardContainer = document.getElementById('cardResultContainer');
         cardContainer.classList.remove('hidden');
         
-        // Scroll to card smoothly
         setTimeout(() => {
             cardContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, 100);
@@ -785,16 +875,16 @@
         document.getElementById('cardResultContainer').classList.add('hidden');
     }
 
-    // High compatibility clipboard copy logic
     function copyCardContent() {
         const s1 = document.getElementById('printStep1').innerText;
         const s2 = document.getElementById('printStep2').innerText;
         const s3 = document.getElementById('printStep3').innerText;
         const date = document.getElementById('currentDate').innerText;
 
-        const copyText = `[나의 인생 이정표 성찰 카드 - ${date}]\n\nStep 1. 영혼의 왈츠 (마음의 조율):\n${s1}\n\nStep 2. 돈의 심리학 (현실의 토대):\n${s2}\n\nStep 3. 괴테는 말했다 (고전의 완성):\n${s3}\n\n- 세 이정표 Trilogy 드림 -`;
+        const copyText = currentLang === 'ko'
+            ? `[나의 인생 이정표 성찰 카드 - ${date}]\n\nStep 1. 영혼의 왈츠 (마음의 조율):\n${s1}\n\nStep 2. 돈의 심리학 (현실의 토대):\n${s2}\n\nStep 3. 괴테는 말했다 (고전의 완성):\n${s3}\n\n- 세 이정표 Trilogy 드림 -`
+            : `[My Life Milestones - ${date}]\n\nStep 1. Waltz of the Soul (Inner Alignment):\n${s1}\n\nStep 2. Psychology of Money (Reality Basis):\n${s2}\n\nStep 3. Goethe Said Everything (Synthesized Wisdom):\n${s3}\n\n- Issued by Trilogy Digital Library -`;
 
-        // Textarea clipboard fallback method
         const dummyArea = document.createElement('textarea');
         dummyArea.value = copyText;
         document.body.appendChild(dummyArea);
@@ -802,7 +892,6 @@
         document.execCommand('copy');
         document.body.removeChild(dummyArea);
 
-        // Toast indicator trigger
         const toast = document.getElementById('toastMessage');
         toast.classList.remove('hidden');
         setTimeout(() => {
@@ -810,29 +899,48 @@
         }, 3000);
     }
 
-    // Modal data and interactive showcase
+    // Modal detailed translation database
     const bookMetaData = {
-        "영혼의 왈츠": {
-            category: "Ⅰ. 내면 성찰과 조율",
-            desc: "일상을 덮치고 영혼을 소모하는 과잉 소음 속에서, 오로지 나와 마주할 평화로운 춤을 추는 시간입니다. 정서적 결핍을 보살피고 다독이는 잔잔한 클래식 성찰 기조를 선보입니다.",
-            target: "마음의 평화가 고갈된 모든 분, 지적 정화의 휴식 시간이 필요한 바쁜 입문 독자."
+        ko: {
+            "영혼의 왈츠": {
+                category: "Ⅰ. 내면 성찰과 조율",
+                desc: "일상을 덮치고 영혼을 소모하는 과잉 소음 속에서, 오로지 나와 마주할 평화로운 춤을 추는 시간입니다. 정서적 결핍을 보살피고 다독이는 잔잔한 클래식 성찰 기조를 선보입니다.",
+                target: "마음의 평화가 고갈된 모든 분, 지적 정화의 휴식 시간이 필요한 바쁜 입문 독자."
+            },
+            "돈의 심리학": {
+                category: "Ⅱ. 자산 안정과 현실 토대",
+                desc: "돈을 대하는 인간의 행동 심리를 날카롭고 부드럽게 고찰합니다. 기술적인 매매를 넘어서, 영리하고 안전한 통제력으로 세상을 장악해 궁극적인 시간의 자율과 평화를 선점하는 지침서입니다.",
+                target: "재테크가 두렵지만 생존을 넘어선 진정한 재정적 자유(시간의 자유)를 열망하는 분."
+            },
+            "괴테는 모든 것을 말했다": {
+                category: "Ⅲ. 대통합의 고전 철학",
+                desc: "대문호 요한 볼프강 폰 괴테가 남긴 전방위적 인생 찬가를 재해석해, 이원화된 갈등을 넘어서 한 차원 높은 성장으로 나아가는 고전적인 철학 로드맵의 종착지입니다.",
+                target: "마음의 평정(1단계)과 경제적 기반(2단계)을 달성한 뒤, 삶의 존재 이유와 균형을 완성하고 싶은 독자."
+            }
         },
-        "돈의 심리학": {
-            category: "Ⅱ. 자산 안정과 현실 토대",
-            desc: "돈을 대하는 인간의 행동 심리를 날카롭고 부드럽게 고찰합니다. 기술적인 매매를 넘어서, 영리하고 안전한 통제력으로 세상을 장악해 궁극적인 시간의 자율과 평화를 선점하는 지침서입니다.",
-            target: "재테크가 두렵지만 생존을 넘어선 진정한 재정적 자유(시간의 자유)를 열망하는 분."
-        },
-        "괴테는 모든 것을 말했다": {
-            category: "Ⅲ. 대통합의 고전 철학",
-            desc: "대문호 요한 볼프강 폰 괴테가 남긴 전방위적 인생 찬가를 재해석해, 이원화된 갈등을 넘어서 한 차원 높은 성장으로 나아가는 고전적인 철학 로드맵의 종착지입니다.",
-            target: "마음의 평정(1단계)과 경제적 기반(2단계)을 달성한 뒤, 삶의 존재 이유와 균형을 완성하고 싶은 독자."
+        en: {
+            "영혼의 왈츠": {
+                category: "Ⅰ. Emotional Calibration",
+                desc: "Amidst the modern white noise that suffocates our inner spirits, this is a quiet time to dance with yourself. It introduces classical contemplative rhythms to heal psychological exhaustion.",
+                target: "Anyone whose inner peace has dried up, or busy beginners seeking a intellectually relaxing pause."
+            },
+            "돈의 심리학": {
+                category: "Ⅱ. Sovereign Asset Foundations",
+                desc: "A sharp yet elegant introspection on human behavior surrounding money. Far beyond simple technical trading, this manual teaches how to win absolute control of time and tranquility.",
+                target: "Those seeking true financial autonomy (sovereignty over time) rather than just numerical wealth."
+            },
+            "괴테는 모든 것을 말했다": {
+                category: "Ⅲ. Wholeness & Classical Synthesis",
+                desc: "A masterful reinterpretation of literary legend Johann Wolfgang von Goethe's lifelong thoughts. Resolves everyday internal dualities into a unified coordinate system of growth.",
+                target: "Readers who stabilized emotional peace (Stage 1) and financial baseline (Stage 2) and wish to complete their life's purpose."
+            }
         }
     };
 
     function openBookInfo(title) {
-        const info = bookMetaData[title];
+        const info = bookMetaData[currentLang][title];
         if (info) {
-            document.getElementById('modalBookTitle').innerText = title;
+            document.getElementById('modalBookTitle').innerText = currentLang === 'ko' ? title : getEngBookTitle(title);
             document.getElementById('modalBookCategory').innerText = info.category;
             document.getElementById('modalBookDesc').innerText = info.desc;
             document.getElementById('modalBookTarget').innerText = info.target;
@@ -840,24 +948,40 @@
         }
     }
 
+    function getEngBookTitle(koTitle) {
+        if (koTitle === "영혼의 왈츠") return "Waltz of the Soul";
+        if (koTitle === "돈의 심리학") return "The Psychology of Money";
+        return "Goethe Said Everything";
+    }
+
     function closeBookModal() {
         document.getElementById('bookModal').classList.add('hidden');
     }
 
     function simulatePurchase() {
-        // Safe interactive notification box substitute for alert
         const modal = document.getElementById('bookModal');
         const container = modal.querySelector('.bg-navy-900') || modal.querySelector('.light\\:bg-white');
         
         const notice = document.createElement('div');
         notice.className = "absolute inset-0 bg-navy-950/95 text-beige-100 p-6 flex flex-col justify-center items-center text-center space-y-4 rounded-2xl animate-fade-in";
-        notice.innerHTML = `
+        
+        const noticeKo = `
             <span class="text-3xl">📚</span>
             <p class="font-serif text-sm">해당 책 구매 페이지로 이동하는 가상의 링크 기능입니다.<br>베스트셀러 3종 여정과 함께 독서의 성장을 축하드립니다!</p>
             <button onclick="this.parentElement.remove()" class="px-4 py-2 bg-gold-500 text-navy-950 text-xs font-serif rounded">돌아가기</button>
         `;
+        const noticeEn = `
+            <span class="text-3xl">📚</span>
+            <p class="font-serif text-sm">This is a simulated link redirecting to the official online bookstore.<br>Congratulations on taking a step toward organic self-growth!</p>
+            <button onclick="this.parentElement.remove()" class="px-4 py-2 bg-gold-500 text-navy-950 text-xs font-serif rounded">Go Back</button>
+        `;
+        
+        notice.innerHTML = currentLang === 'ko' ? noticeKo : noticeEn;
         container.appendChild(notice);
     }
+
+    // Set initial Korean default state explicitly
+    applyLanguage('ko');
 </script>
 </body>
 </html>
